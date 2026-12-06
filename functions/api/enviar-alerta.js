@@ -6,11 +6,11 @@ export async function onRequestPost(context) {
     const body = await request.json();
     const { titulo, mensaje, url } = body;
 
-    // Llaves sincronizadas
+    // Llaves VAPID: se leen de las variables secretas de Cloudflare (VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY)
     webpush.setVapidDetails(
       'mailto:jpluna@protechsecurityec.com',
-      'BAbD5LO8CaG3-PFYux8m0YGJxkeYoQIXOuEP0q0vqBEhiYL_ZkigNTUxhpqFEJd4pK9EXbwsUf2ZZVL0bEg2qRY',
-      'Yq5dNN1zGGAkEYY1fit-ZnJdIl-1WTjZZWzXTDdeImc'
+      env.VAPID_PUBLIC_KEY,
+      env.VAPID_PRIVATE_KEY   // claves en la configuración de Cloudflare, nunca en el código
     );
 
     const SUPABASE_URL = "https://mmnwyeuhtsyfhazlireo.supabase.co";
